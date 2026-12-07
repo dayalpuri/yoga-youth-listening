@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Yoga Youth Listening – Sign-in</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#5f6368;--box:#f4f4f4}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a0;--box:#222}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0;padding:24px 16px}
+main{max-width:640px;margin:0 auto}code{display:block;background:var(--box);padding:12px;word-break:break-all;border-radius:6px}
+.muted{color:var(--muted)}button{font:inherit;padding:6px 14px;margin-top:8px}
+</style>
+</head>
+<body><main>
+<h1>Yoga Youth Listening</h1>
+<div id="out"><p class="muted">No sign-in data in this address.</p></div>
+<p class="muted">This page runs only in your browser and sends nothing anywhere. <a href="./">Privacy policy</a></p>
+<script>
+const p = new URLSearchParams(location.search), out = document.getElementById('out');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (p.get('code')) {
+  const code = p.get('code').replace(/#_$/, '');
+  out.innerHTML = '<p>Sign-in successful. Copy this one-time code into the terminal:</p><code id="c">' + esc(code) +
+    '</code><button id="b">Copy</button><p class="muted">state: ' + esc(p.get('state') || '') + '</p>';
+  document.getElementById('b').onclick = () => navigator.clipboard.writeText(code);
+  history.replaceState(null, '', location.pathname);  // drop the code from the address bar and history
+} else if (p.get('error')) {
+  out.innerHTML = '<p>Sign-in was cancelled or failed: ' + esc(p.get('error_description') || p.get('error')) + '</p>';
+}
+</script>
+</main></body>
+</html>
